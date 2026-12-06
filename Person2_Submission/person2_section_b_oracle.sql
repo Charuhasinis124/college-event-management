@@ -20,35 +20,35 @@ INSERT INTO Venue (venue_name, capacity, location) VALUES ('Cafeteria Lawn',    
 -- ---------- EVENT (10 rows) ----------
 -- Columns: title, category, event_date, start_time, fee, club name, venue name
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Hackathon 2026', 'Technical', DATE '2026-12-10', '09:00', 200, c.club_id, v.venue_id
+SELECT 'Hackathon 2026', 'Technical', DATE '2026-12-01', '09:00', 200, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Coding Club' AND v.venue_name = 'Computer Lab 1';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Annual Cultural Fest', 'Cultural', DATE '2026-12-15', '17:00', 100, c.club_id, v.venue_id
+SELECT 'Annual Cultural Fest', 'Cultural', DATE '2026-12-04', '17:00', 100, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Cultural Club' AND v.venue_name = 'Main Auditorium';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Inter-Dept Cricket', 'Sports', DATE '2026-12-12', '08:00', 50, c.club_id, v.venue_id
+SELECT 'Inter-Dept Cricket', 'Sports', DATE '2026-12-02', '08:00', 50, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Sports Club' AND v.venue_name = 'Football Ground';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Robo Wars', 'Technical', DATE '2026-12-18', '10:00', 150, c.club_id, v.venue_id
+SELECT 'Robo Wars', 'Technical', DATE '2026-12-05', '10:00', 150, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Robotics Club' AND v.venue_name = 'Indoor Stadium';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Debate Championship', 'Cultural', DATE '2026-12-20', '11:00', 0, c.club_id, v.venue_id
+SELECT 'Debate Championship', 'Cultural', DATE '2026-12-03', '11:00', 0, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Literary Club' AND v.venue_name = 'Mini Auditorium';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Python Workshop', 'Workshop', DATE '2026-12-11', '14:00', 100, c.club_id, v.venue_id
+SELECT 'Python Workshop', 'Workshop', DATE '2026-12-01', '14:00', 100, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Coding Club' AND v.venue_name = 'Seminar Hall A';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Open Mic Night', 'Social', DATE '2026-12-22', '18:00', 0, c.club_id, v.venue_id
+SELECT 'Open Mic Night', 'Social', DATE '2026-12-05', '18:00', 0, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Music Club' AND v.venue_name = 'Open Air Theatre';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
-SELECT 'Basketball Tournament', 'Sports', DATE '2026-12-14', '09:30', 75, c.club_id, v.venue_id
+SELECT 'Basketball Tournament', 'Sports', DATE '2026-12-02', '09:30', 75, c.club_id, v.venue_id
 FROM Club c, Venue v WHERE c.club_name = 'Sports Club' AND v.venue_name = 'Indoor Stadium';
 
 INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
@@ -129,7 +129,7 @@ GROUP BY CASE WHEN fee = 0 THEN 'Free' ELSE 'Paid' END;
 -- =====================================================
 -- 1) Venue clash -> ORA-00001 unique constraint (UQ_EVENT_SLOT) violated
 -- INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
--- VALUES ('Clash Event', 'Technical', DATE '2026-12-10', '09:00', 0, 1, 5);
+-- VALUES ('Clash Event', 'Technical', DATE '2026-12-01', '09:00', 0, 1, 5);
 --
 -- 2) Club that does not exist -> ORA-02291 parent key not found
 -- INSERT INTO Event (title, category, event_date, start_time, fee, club_id, venue_id)
